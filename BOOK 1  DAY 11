@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel Calculator - JavaScript Only</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #e0aaff, #ffc8dd); /* Lilac Sunset gradient */
+    overflow: hidden;
+  }
+
+  /* Floating flower elements (Spring Bloom) */
+  .flower {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle at 40% 40%, #fff6fa, #ffd6e0);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 12s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.6; }
+  }
+
+  .calculator {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    width: 320px;
+    backdrop-filter: blur(10px);
+  }
+
+  .display {
+    width: 100%;
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    text-align: right;
+    font-size: 24px;
+    background-color: #f3e8ff;
+    color: #2d3436;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+  }
+
+  button {
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  .num { background-color: #fde2e4; }
+  .op { background-color: #bee1e6; }
+  .special { background-color: #d8e2dc; }
+</style>
+</head>
+<body>
+
+<script>
+  // 🌸 Create floating flowers
+  const flowers = [
+    {top:"10%", left:"20%", delay:"0s"},
+    {top:"70%", left:"80%", delay:"3s"},
+    {top:"40%", left:"10%", delay:"6s"},
+    {top:"80%", left:"50%", delay:"9s"}
+  ];
+  flowers.forEach(f => {
+    const fl = document.createElement("div");
+    fl.className = "flower";
+    fl.style.top = f.top;
+    fl.style.left = f.left;
+    fl.style.animationDelay = f.delay;
+    document.body.appendChild(fl);
+  });
+
+  // 🌷 Create calculator container
+  const calc = document.createElement("div");
+  calc.className = "calculator";
+  document.body.appendChild(calc);
+
+  // 🧮 Display
+  const display = document.createElement("input");
+  display.className = "display";
+  display.id = "display";
+  display.disabled = true;
+  calc.appendChild(display);
+
+  // 🔢 Buttons container
+  const btnContainer = document.createElement("div");
+  btnContainer.className = "buttons";
+  calc.appendChild(btnContainer);
+
+  // Button labels
+  const btnValues = [
+    "7", "8", "9", "/",
+    "4", "5", "6", "*",
+    "1", "2", "3", "-",
+    "0", "C", "=", "+"
+  ];
+
+  // Function to handle button clicks
+  function handleClick(value) {
+    if (value === "C") {
+      display.value = "";
+    } else if (value === "=") {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    } else {
+      display.value += value;
+    }
+  }
+
+  // Create buttons dynamically
+  btnValues.forEach(val => {
+    const btn = document.createElement("button");
+    btn.textContent = val;
+    btn.className =
+      /\d/.test(val) ? "num" :
+      /[+\-*/]/.test(val) ? "op" : "special";
+    btn.addEventListener("click", () => handleClick(val));
+    btnContainer.appendChild(btn);
+  });
+</script>
+
+</body>
+</html>
